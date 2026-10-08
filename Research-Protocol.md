@@ -1,0 +1,28 @@
+The study separates magnitude range, precision of individual increments, and accuracy relative to a state-error budget. A transformation can improve representation and conditioning without guaranteeing solver-comparable accuracy.
+
+## Quantities and targets
+
+Let `d = y(t+h) - y(t)` and `w = atol + rtol * abs(y(t))`. In the synthetic audit, `w` is a diagnostic weight, not a guarantee on integration error.
+
+Compare transformed-state increments, direct signed-power increments, budget-linear `d/w`, and budget-asinh `asinh(d/w)` targets. Retain signed values and exact zeros. Audit input dtype, target dtype, inverse-transform rounding and state reconstruction separately. Never infer label precision from the storage dtype alone.
+
+The current audit decodes FP32 or FP64 target coordinates in FP64. It is not an end-to-end FP32 pipeline. Its naive endpoint Box-Cox path intentionally exposes cancellation; it is not the recommended stable implementation.
+
+## Experiment sequence
+
+1. Synthetic coordinate audit: complete, awaiting scientific review in [checkpoint 01](https://github.com/xiao312/DFODE-kit/issues/2).
+2. Chemistry reference audit: select the mechanism and physical regime, then measure label stability under a solver-tolerance ladder. A small H2 smoke test is proposed before the selected NH3/CH4 study.
+3. Matched representation ablations: hold data, splits, architecture, optimization and compute budget fixed.
+4. Residual learning: compare frozen-base residual stages with an equal-budget single-model control.
+5. Rollouts: evaluate conservation, positivity, thermal consistency and accumulated error.
+6. Error-controlled use: evaluate error estimation, rejection and numerical-solver fallback.
+
+Each stage has a review gate before a larger compute campaign. Mechanism and physical settings remain proposed until accepted in checkpoint 02.
+
+## Evidence requirements
+
+Split by parent trajectory before constructing correlated pairs. Fit scales on training data only. Record mechanism checksum, species order, source revision, environment, seeds, solver settings and hardware. Measure reference uncertainty rather than treating tighter tolerances as proof of exact labels.
+
+Report per-species and per-magnitude behavior, increment-relative error with an explicit floor or mask, state-budget error and exceedance, conservation, rollout stability and runtime. Show unresolved increments explicitly. A tiny absolute error can coexist with a large relative error.
+
+The versioned [research plan](https://github.com/xiao312/DFODE-kit/blob/research/precision-conditioned-increments/docs/agents/precision-conditioning-research.md) holds implementation detail. Accepted choices belong in checkpoint comments and reproducible configurations, not only in conversation history.
