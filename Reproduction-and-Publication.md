@@ -54,3 +54,19 @@ DFODE-kit project. Data source is `fb2595a`; training source is `30deff3`.
 There are 384 raw intervals and 12 saved models. Keep weights and arrays outside Git.
 The Pages publisher accepts `--learning-review <run>/review` and copies only the
 HTML, measured summary and three selected figures.
+
+## Checkpoint 03 training-fit diagnosis
+
+The completed run is `runs/representation/fit-diagnostic-20261008` inside the
+server project. Run source: `a1cbce3`; verification/report source: `4812904`.
+This reused the accepted training arrays, not validation/test rows or new chemistry
+solves. Twelve Adam fits and four direct linear-head controls took 59.74 seconds.
+The [module README](https://github.com/xiao312/DFODE-kit/blob/research/precision-conditioned-increments/benchmarks/precision_conditioning/learning/README.md)
+contains dry-run, execution, replay and report commands.
+
+`verify_fit.py` independently checks final scores and replays all 16 final models.
+Curve samples retain species p99/max, not intermediate temperature maxima or weights.
+Only the fixed 200/5000 checkpoints have full scores. Do not treat an intermediate
+species-only pass as a complete pass. Raw arrays and weights remain outside Git.
+The publisher accepts `--fit-review <fit-run>/review`, with an allowlist of HTML,
+summary JSON and two figures. This is not checkpoint 04 (residual learning).
