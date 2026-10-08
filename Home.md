@@ -10,22 +10,32 @@ temperature/volume chemistry step that matches the CFD interface. The report
 explains reference checks, model comparisons, existing trained-model controls,
 and the copied CVODE-only CFD run step by step.
 
-The 50,000-candidate dataset is complete: 49,979 accepted training states and
-1,019 validation states. Its validation inputs and labels match the smaller run
-exactly. Matched larger-data fits are complete and verified. The conventional
-model's validation heat-release relative RMS fell from 0.243 to 0.100; species
-p99 fell from 258,086 to 114,208. All four targets improved on both measures.
-The 200k data set is also complete: 199,873 training labels are accepted, with
-127 exclusions retained in the records. Its 50k prefix and validation set match
-exactly, and its 32-state reference audit passes. The primary four-target fit is
-still running. The separate 2D test is still sealed.
-A fixed second-seed conventional repeat also improves: species p99 changes from
-269,377 to 111,176, and heat relative RMS from 0.237 to 0.109, between 10k and 50k.
-The same fixed second seed now has a verified 200k fit: species p99 is 95,068 and
-heat relative RMS is 0.1027. This is a smaller further gain; the strict species
-budget is still not met. Both seeds are kept. This is a sensitivity check, not
-a best-seed selection or full statistical ranking. See the
-[data gate and first 200k result](https://github.com/xiao312/DFODE-kit/issues/3#issuecomment-6069276016).
+The 10k, 50k, and 200k candidate datasets are complete. They retain 9,995, 49,979,
+and 199,873 training states and the same 1,019 validation states and labels.
+All 39 new fits and six historical controls are verified. All four targets
+improve the 1D validation species-p99 and heat-error measures as density grows.
+For the primary conventional model, heat error / reference RMS falls from 0.2428
+to 0.1003 to 0.0827. The fixed second seed also improves; neither seed is selected
+by test performance. Strict species budgets remain unmet.
+
+The separate 2D test is now complete: 55 frozen models/policies on 1,024 uniform
+random cells and 192 temperature-balanced diagnostic cells. All 110 population
+score sets pass independent checks. The new 200k conventional model has uniform
+heat error / reference RMS 652.8; its fixed hybrid has 4.42, versus 1 for zero
+change. Improved validation therefore did not establish useful CFD transfer.
+
+Before model scoring, strict reference positivity rejected 789 tiny-negative
+endpoints. An explicit amendment checked every rejected cell independently and
+recovered them without changing raw signed labels, cells, or the frozen plan.
+The original strict mask and failed run remain saved. This is a numerical-noise
+policy, not proof of exact positivity. Read the
+[complete checkpoint and limits](https://github.com/xiao312/DFODE-kit/issues/3#issuecomment-6070522207).
+
+A post-score input check found all 2D pressures outside the training range,
+at about 15 training-scale units. Many cold-mixture species values are also
+outside coverage. This suggests a shared input problem; it does not prove the
+only cause. Next, address input scales and genuine source coverage before another
+large density increase. Any repaired model needs a fresh unused test.
 No learned model has been installed in the CFD solver. The original solver,
 environments, cases, and model files remain unchanged.
 
@@ -34,6 +44,9 @@ different chemistry tolerances. Maximum final differences were 9.85e-6 K in
 temperature and 1.97e-8 in species mass fraction. All 73 original file hashes
 match. This is a short tolerance-sensitivity control, not neural CFD validation.
 The report now includes checked NH3, CH4, NO, and OH diagnostics.
+All 90 flame tests pass. The full server suite has 285 passes and the same seven
+pre-existing failures. Published report bytes match the build; browser visual
+checks were unavailable. The implementation remains in draft PR #4.
 
 The [three-seed optimizer-polishing test](https://xiao312.github.io/DFODE-kit/checkpoint-03-polish/report.html)
 remains a supporting numerical diagnosis, not the main CFD benchmark.

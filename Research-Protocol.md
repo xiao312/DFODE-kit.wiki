@@ -58,8 +58,8 @@ the balanced diagnostic sample; magnitude bins use uniform random cells.
 The former report budget-error p99 by initial temperature. The latter report
 absolute increment-error p99 by reference magnitude and count species components,
 not cells. Empty bins remain null. A small absolute error is not proof of many
-correct relative digits. These rules were implemented in `36794ef` while the
-reserved 2D source remained sealed.
+correct relative digits. These rules were implemented in `36794ef` before
+reserved 2D test sampling and model scoring. Earlier discovery checked its column layout.
 
 Use the [flame module contract](https://github.com/xiao312/DFODE-kit/blob/research/precision-conditioned-increments/benchmarks/flame_conditioning/README.md)
 for exact configurations and verification. Keep the learned-CFD deployment gate
@@ -67,6 +67,30 @@ closed until physical and trajectory checks justify it. A copied CVODE-only run
 checks runtime compatibility, not learned-model stability.
 
 ## Evidence requirements
+
+### Explicit reference amendment and completed test
+
+The original strict positivity rule stopped evaluation before model scoring.
+It rejected 789/1216 selected cells for negative endpoints of magnitude at most
+2.084e-36. Other recorded constraints passed. A recorded amendment at `a0c8971`
+rechecked every rejected cell with fresh CVODE, tighter CVODE, and two direct
+Radau settings. It accepts only sub-1e-21 negative endpoint magnitudes, with the
+existing constraints and agreement within 1% of the physical budget. This is
+a numerical-noise screen, not rigorous positivity or accuracy certification.
+
+All 789 cells passed; maximum disagreement was 6.35e-8 of the physical budget.
+The original strict run, mask, and all raw signed labels remain unchanged.
+No clipping, sample replacement, model fitting, or threshold tuning was used.
+The independently verified new artifact and fresh subset audit then allowed the
+unchanged evaluator to score all 55 frozen models/policies on both populations.
+See the [pre-score decision log](https://github.com/xiao312/DFODE-kit/issues/3#issuecomment-6070161834).
+
+The completed test shows poor transfer for the new fits. A later descriptive
+input-support check finds pressure and cold-composition gaps. That diagnosis
+does not change the frozen results or prove a sole cause. Any future repair
+must use a fresh unused test; this snapshot is no longer unseen evidence.
+
+### General requirements
 
 Split by parent trajectory before constructing correlated pairs. Fit scales on training data only. Record mechanism checksum, species order, source revision, environment, seeds, solver settings and hardware. Measure reference uncertainty rather than treating tighter tolerances as proof of exact labels.
 
