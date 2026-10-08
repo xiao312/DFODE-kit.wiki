@@ -37,6 +37,23 @@ weights are separate controls: their compute differs, and overlap with this
 domain is not excluded. Freeze new model identities before the reserved 2D test.
 Keep uniform-cell and temperature-balanced test metrics separate.
 
+The density comparison uses 10k, 50k, and a bounded 200k candidate pool. Keep
+the source snapshots and validation states fixed. Refit normalization only on
+each training set. This compares the full protocol at each size, not a
+fixed-normalization ablation. Keep both fixed-seed conventional repeats; do not
+select the best seed. Partial datasets do not enter completed model comparisons.
+
+Before test scoring, fix the main display to the largest completed primary run,
+zero change, and historical source-formula controls. Retain all frozen model
+scores in source data. The region tables show conventional, direct-power,
+fixed-hybrid, and zero policies without selecting by score. Temperature bins use
+the balanced diagnostic sample; magnitude bins use uniform random cells.
+The former report budget-error p99 by initial temperature. The latter report
+absolute increment-error p99 by reference magnitude and count species components,
+not cells. Empty bins remain null. A small absolute error is not proof of many
+correct relative digits. These rules were implemented in `36794ef` while the
+reserved 2D source remained sealed.
+
 Use the [flame module contract](https://github.com/xiao312/DFODE-kit/blob/research/precision-conditioned-increments/benchmarks/flame_conditioning/README.md)
 for exact configurations and verification. Keep the learned-CFD deployment gate
 closed until physical and trajectory checks justify it. A copied CVODE-only run
