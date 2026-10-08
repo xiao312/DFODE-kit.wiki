@@ -16,6 +16,9 @@ exactly. Matched larger-data fits are complete and verified. The conventional
 model's validation heat-release relative RMS fell from 0.243 to 0.100; species
 p99 fell from 258,086 to 114,208. All four targets improved on both measures.
 A bounded 200k density check is now running. The separate 2D test is still sealed.
+A fixed second-seed conventional repeat also improves: species p99 changes from
+269,377 to 111,176, and heat relative RMS from 0.237 to 0.109. Both seeds are kept;
+this is a sensitivity check, not a best-seed selection or full statistical ranking.
 No learned model has been installed in the CFD solver. The original solver,
 environments, cases, and model files remain unchanged.
 
