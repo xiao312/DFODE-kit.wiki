@@ -4,7 +4,7 @@ DFODE-kit research investigates whether error-budget-aware coordinates, residual
 
 Open the [research report site](https://xiao312.github.io/DFODE-kit/) for the latest figures and HTML report. The first checkpoint is a synthetic representation audit, not a chemistry or model-training result. Across 1,169 pairs, 362 known increments disappear when added to the initial state in FP64.
 
-The next decision is the chemistry mechanism, reactor constraints, timestep range and reference tolerance ladder. Discuss the choices in [Research direction](https://github.com/xiao312/DFODE-kit/discussions/5), then record the accepted configuration in [checkpoint 02](https://github.com/xiao312/DFODE-kit/issues/3).
+The [checkpoint 02 chemistry pilot](https://xiao312.github.io/DFODE-kit/checkpoint-02/report.html) is now ready for review. It ran on lh40902. Of 3,024 species components, 3,012 passed the reference-agreement budget check. No model training has run. Review the excluded labels and next independent parent trajectories in [Issue #3](https://github.com/xiao312/DFODE-kit/issues/3). Use [Research direction](https://github.com/xiao312/DFODE-kit/discussions/5) for scientific alternatives.
 
 | Destination | Purpose |
 | --- | --- |

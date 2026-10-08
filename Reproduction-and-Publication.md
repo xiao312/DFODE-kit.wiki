@@ -16,12 +16,26 @@ The original numerical audit has seven focused tests. The Pages publisher has se
 
 ## Build the review site
 
+To reproduce checkpoint 02, use the research branch and a separate Python 3.10–3.13
+environment. The pilot's [module README](https://github.com/xiao312/DFODE-kit/blob/research/precision-conditioned-increments/benchmarks/precision_conditioning/reference/README.md)
+gives pinned dependencies, commands and the one-CPU limit.
+
+The completed run is `checkpoint02-20261008` on lh40902, under
+`/data2/kexiao/work/projects/DFODE-kit/runs/reference-pilot/`.
+It used one CPU, 4 GB memory and an isolated container. Do not overwrite the run.
+The manifest records pilot source `4a94c51`; analysis provenance records `35c2a01`.
+The checks share FP64 thermochemistry and do not prove arbitrary-precision accuracy.
+
 ```bash
 python benchmarks/precision_conditioning/publish_pages.py runs/precision-conditioning/audit.json --output runs/research-pages --dry-run
 python benchmarks/precision_conditioning/publish_pages.py runs/precision-conditioning/audit.json --output runs/research-pages
 ```
 
 The publisher consumes the audit JSON and adjacent figure. It generates the landing page, complete report, downloadable audit and publication metadata. It does not upload files, invoke Git or access credentials.
+
+Add `--reference-run runs/reference-pilot/checkpoint02-20261008` to include the
+completed chemistry report. Only its HTML, summary, two figures and small analysis
+provenance file are copied. Raw intervals and environment details are excluded.
 
 ## Deployment boundary
 
