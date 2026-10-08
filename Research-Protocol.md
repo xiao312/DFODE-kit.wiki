@@ -11,13 +11,13 @@ The current audit decodes FP32 or FP64 target coordinates in FP64. It is not an 
 ## Experiment sequence
 
 1. Synthetic coordinate audit: complete, awaiting scientific review in [checkpoint 01](https://github.com/xiao312/DFODE-kit/issues/2).
-2. Chemistry reference audit: select the mechanism and physical regime, then measure label stability under a solver-tolerance ladder. A small H2 smoke test is proposed before the selected NH3/CH4 study.
-3. Matched representation ablations: hold data, splits, architecture, optimization and compute budget fixed.
+2. Chemistry reference audit: the H2/CH4 pilot is complete. CVODES supplies parent states; direct Radau increments serve as working comparison labels, checked against tight CVODES and a second Radau setting. Both share FP64 chemistry.
+3. Matched representation comparison: the first small run is complete. It compares budget-linear, signed-power and scaled-asinh targets in FP32/FP64. The asinh scale is the training-only 90th percentile of absolute changes, not the state budget used in the earlier synthetic audit. Six training, one validation and one test parent per mechanism remain separate.
 4. Residual learning: compare frozen-base residual stages with an equal-budget single-model control.
 5. Rollouts: evaluate conservation, positivity, thermal consistency and accumulated error.
 6. Error-controlled use: evaluate error estimation, rejection and numerical-solver fallback.
 
-Each stage has a review gate before a larger compute campaign. Mechanism and physical settings remain proposed until accepted in checkpoint 02.
+Each stage has a review gate before a larger compute campaign. The first learning run did not meet the physical budget. Improve and verify the basic fit before residual stages. The H2/CH4 settings are accepted; exact Okafor source files remain unverified.
 
 ## Evidence requirements
 

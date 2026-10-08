@@ -44,3 +44,13 @@ The current research site is served from the root of the `research-pages` branch
 The repository also has an existing documentation Pages workflow. Before changing the repository-wide docs deployment, reconcile that workflow with this research site so one deployment does not replace the other unexpectedly. The current research deployment does not modify `main`.
 
 Wiki content has its own Git history at `DFODE-kit.wiki.git`. Keep it a concise guide; use links to versioned source and checkpoint evidence instead of duplicating every experiment log.
+
+## Checkpoint 03
+
+The bounded learning module has a [local README](https://github.com/xiao312/DFODE-kit/blob/research/precision-conditioned-increments/benchmarks/precision_conditioning/learning/README.md)
+with the preparation, dry-run, training, report and read-only verification commands.
+The completed server run is `runs/representation/checkpoint03-20261008` inside the
+DFODE-kit project. Data source is `fb2595a`; training source is `30deff3`.
+There are 384 raw intervals and 12 saved models. Keep weights and arrays outside Git.
+The Pages publisher accepts `--learning-review <run>/review` and copies only the
+HTML, measured summary and three selected figures.

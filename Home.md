@@ -4,7 +4,7 @@ DFODE-kit research investigates whether error-budget-aware coordinates, residual
 
 Open the [research report site](https://xiao312.github.io/DFODE-kit/) for the latest figures and HTML report. The first checkpoint is a synthetic representation audit, not a chemistry or model-training result. Across 1,169 pairs, 362 known increments disappear when added to the initial state in FP64.
 
-The [checkpoint 02 chemistry pilot](https://xiao312.github.io/DFODE-kit/checkpoint-02/report.html) is now ready for review. It ran on lh40902. Of 3,024 species components, 3,012 passed the reference-agreement budget check. No model training has run. Review the excluded labels and next independent parent trajectories in [Issue #3](https://github.com/xiao312/DFODE-kit/issues/3). Use [Research direction](https://github.com/xiao312/DFODE-kit/discussions/5) for scientific alternatives.
+The [checkpoint 03 learning report](https://xiao312.github.io/DFODE-kit/checkpoint-03/report.html) is the latest result. It explains the data checks, matched models and physical errors step by step. Twelve models ran on lh40902. Signed-power ranked first in this small test, but no model met the physical budget. Review the negative result and next fitting question in [Issue #3](https://github.com/xiao312/DFODE-kit/issues/3). Use [Research direction](https://github.com/xiao312/DFODE-kit/discussions/5) for scientific alternatives.
 
 | Destination | Purpose |
 | --- | --- |
