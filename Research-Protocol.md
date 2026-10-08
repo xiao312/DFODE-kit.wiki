@@ -17,7 +17,30 @@ The current audit decodes FP32 or FP64 target coordinates in FP64. It is not an 
 5. Rollouts: evaluate conservation, positivity, thermal consistency and accumulated error.
 6. Error-controlled use: evaluate error estimation, rejection and numerical-solver fallback.
 
-Each stage has a review gate before a larger compute campaign. The first learning run did not meet the physical budget. Improve and verify the basic fit before residual stages. The H2/CH4 settings are accepted; exact Okafor source files remain unverified.
+Each stage has a review gate before a larger compute campaign. The first learning run did not meet the physical budget. Improve and verify the basic fit before residual stages. The H2/CH4 work remains a supporting audit. The existing Okafor 59-species/356-reaction mechanism is now identified by an exact checksum; redistribution rights remain unverified.
+
+## Current application-aligned benchmark
+
+Use a one-microsecond, fixed-temperature/fixed-volume species step. This is the
+chemistry operation called by the installed CFD solver. CVODE supplies labels;
+independent direct-increment Radau and tighter/step-limited CVODE check subsets.
+This differs from the earlier adiabatic, constant-pressure reactor exercise.
+
+Four source snapshots through 1.5 ms supply training states. Snapshots at 2.0
+and 2.5 ms supply validation states. Split source snapshots before augmentation.
+More perturbations of these four snapshots increase sample density, not time
+coverage. A training/validation gap can therefore reflect coverage as well as fit.
+
+Compare transformed-state, direct-power, budget-linear and scaled-asinh targets
+at matched architecture, updates, batch size, split and seed. Historical trained
+weights are separate controls: their compute differs, and overlap with this
+domain is not excluded. Freeze new model identities before the reserved 2D test.
+Keep uniform-cell and temperature-balanced test metrics separate.
+
+Use the [flame module contract](https://github.com/xiao312/DFODE-kit/blob/research/precision-conditioned-increments/benchmarks/flame_conditioning/README.md)
+for exact configurations and verification. Keep the learned-CFD deployment gate
+closed until physical and trajectory checks justify it. A copied CVODE-only run
+checks runtime compatibility, not learned-model stability.
 
 ## Evidence requirements
 

@@ -4,12 +4,20 @@ DFODE-kit research investigates whether error-budget-aware coordinates, residual
 
 Open the [research report site](https://xiao312.github.io/DFODE-kit/) for the latest figures and HTML report. The first checkpoint is a synthetic representation audit, not a chemistry or model-training result. Across 1,169 pairs, 362 known increments disappear when added to the initial state in FP64.
 
-The latest result is the [three-seed optimizer-polishing test](https://xiao312.github.io/DFODE-kit/checkpoint-03-polish/report.html).
-All methods now save passing one-example fits. Direct final-layer solving also
-passes the eight-example sets across seeds. Neither iterative method passes those
-sets, and no method passes all existing training rows. This is a partial milestone,
-not evidence of accurate predictions on unseen states. The report explains when
-to propose a 1k -> 4k -> 16k dataset ladder and why a large launch is not justified yet.
+The latest work is the [flame-based CFD chemistry checkpoint](https://xiao312.github.io/DFODE-kit/flame-conditioning/).
+It uses the existing 59-species NH3/CH4 mechanism and flame states, with a fixed
+temperature/volume chemistry step that matches the CFD interface. The report
+explains reference checks, model comparisons, existing trained-model controls,
+and the copied CVODE-only CFD run step by step.
+
+The 50,000-candidate dataset is complete: 49,979 accepted training states and
+1,019 validation states. Its validation inputs and labels match the smaller run
+exactly. Matched larger-data fits are running; the separate 2D test is still sealed.
+No learned model has been installed in the CFD solver. The original solver,
+environments, cases, and model files remain unchanged.
+
+The [three-seed optimizer-polishing test](https://xiao312.github.io/DFODE-kit/checkpoint-03-polish/report.html)
+remains a supporting numerical diagnosis, not the main CFD benchmark.
 The [first learning report](https://xiao312.github.io/DFODE-kit/checkpoint-03/report.html)
 and the [fit diagnosis](https://xiao312.github.io/DFODE-kit/checkpoint-03-fit/report.html)
 explain why we ran this check. Review the next fitting/data-growth decision in

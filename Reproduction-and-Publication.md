@@ -87,3 +87,22 @@ are separate. All 45 focused server tests pass.
 `polish_review.py <run>` exports a step-by-step report, one PNG and a compact summary.
 Use `publish_pages.py ... --polish-review <run>/review` to include it in Pages.
 Complete per-update histories, model weights and raw arrays remain outside Git.
+
+## Flame-based CFD chemistry checkpoint
+
+The [flame module](https://github.com/xiao312/DFODE-kit/blob/research/precision-conditioned-increments/benchmarks/flame_conditioning/README.md)
+owns source extraction, bounded labels, reference checks, matched fits, replay,
+historical-weight controls, and the reserved 2D test. Runs remain in the existing
+DFODE-kit project. Original solver cases and environments are read-only inputs.
+
+Historical checkpoints are converted only in a separate patched Torch 2.10.0
+environment, with pinned wheel hashes, no network, and read-only input mounts.
+The unchanged research/CFD runtimes consume numerical arrays, not old pickle.
+Never upgrade the working CFD environment for this conversion.
+
+The report uses the shared Data app runtime and versioned authored content.
+`review_snapshot.py` compiles sanitized measured evidence. Pages receives the
+compiled HTML, content-addressed JSON sidecar and matching build manifest.
+Raw states, mechanisms, model weights and machine paths are not published.
+The current report passed build and HTTP checks. Browser rendering was not
+verified because no browser was connected; do not describe it as visually tested.
