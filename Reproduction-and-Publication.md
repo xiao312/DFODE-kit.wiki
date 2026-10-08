@@ -70,3 +70,20 @@ Only the fixed 200/5000 checkpoints have full scores. Do not treat an intermedia
 species-only pass as a complete pass. Raw arrays and weights remain outside Git.
 The publisher accepts `--fit-review <fit-run>/review`, with an allowlist of HTML,
 summary JSON and two figures. This is not checkpoint 04 (residual learning).
+
+## Three-seed optimizer polishing
+
+Run: `runs/representation/polish-20261008`; source `f9da1fe`; report/replay `443a5e9`.
+Fifty-four bounded fits took 157.71 seconds on one CPU. They reused training data
+only. `polish.py --dry-run` prints the prescribed matrix and limits. A strict
+all-component stop saves passing weights; unsuccessful fits retain their lowest
+maximum-error training checkpoint, not an arbitrary final iterate.
+
+`verify_polish.py <run>` replays all 54 selected models. Add `--require-narrow
+linear-head` to enforce the passing 12-case control gate. The same gate for
+`adam-decay` or `lbfgs` returns failure. Code verification and scientific acceptance
+are separate. All 45 focused server tests pass.
+
+`polish_review.py <run>` exports a step-by-step report, one PNG and a compact summary.
+Use `publish_pages.py ... --polish-review <run>/review` to include it in Pages.
+Complete per-update histories, model weights and raw arrays remain outside Git.

@@ -4,13 +4,15 @@ DFODE-kit research investigates whether error-budget-aware coordinates, residual
 
 Open the [research report site](https://xiao312.github.io/DFODE-kit/) for the latest figures and HTML report. The first checkpoint is a synthetic representation audit, not a chemistry or model-training result. Across 1,169 pairs, 362 known increments disappear when added to the initial state in FP64.
 
-The latest result is the [checkpoint 03 training-fit diagnosis](https://xiao312.github.io/DFODE-kit/checkpoint-03-fit/report.html).
-Directly solving the final layer fits the narrow examples within budget. The 12
-Adam runs all fail the strict budget check at their fixed final checkpoint. Three
-one-example runs briefly meet species budgets, then lose accuracy. This diagnoses
-training behavior; it does not establish accuracy on unseen chemistry states.
+The latest result is the [three-seed optimizer-polishing test](https://xiao312.github.io/DFODE-kit/checkpoint-03-polish/report.html).
+All methods now save passing one-example fits. Direct final-layer solving also
+passes the eight-example sets across seeds. Neither iterative method passes those
+sets, and no method passes all existing training rows. This is a partial milestone,
+not evidence of accurate predictions on unseen states. The report explains when
+to propose a 1k -> 4k -> 16k dataset ladder and why a large launch is not justified yet.
 The [first learning report](https://xiao312.github.io/DFODE-kit/checkpoint-03/report.html)
-explains why we ran this check. Review the next bounded fitting test in
+and the [fit diagnosis](https://xiao312.github.io/DFODE-kit/checkpoint-03-fit/report.html)
+explain why we ran this check. Review the next fitting/data-growth decision in
 [Issue #3](https://github.com/xiao312/DFODE-kit/issues/3). Use
 [Research direction](https://github.com/xiao312/DFODE-kit/discussions/5) for scientific alternatives.
 
