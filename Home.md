@@ -15,10 +15,17 @@ The 50,000-candidate dataset is complete: 49,979 accepted training states and
 exactly. Matched larger-data fits are complete and verified. The conventional
 model's validation heat-release relative RMS fell from 0.243 to 0.100; species
 p99 fell from 258,086 to 114,208. All four targets improved on both measures.
-A bounded 200k density check is now running. The separate 2D test is still sealed.
+The 200k data set is also complete: 199,873 training labels are accepted, with
+127 exclusions retained in the records. Its 50k prefix and validation set match
+exactly, and its 32-state reference audit passes. The primary four-target fit is
+still running. The separate 2D test is still sealed.
 A fixed second-seed conventional repeat also improves: species p99 changes from
-269,377 to 111,176, and heat relative RMS from 0.237 to 0.109. Both seeds are kept;
-this is a sensitivity check, not a best-seed selection or full statistical ranking.
+269,377 to 111,176, and heat relative RMS from 0.237 to 0.109, between 10k and 50k.
+The same fixed second seed now has a verified 200k fit: species p99 is 95,068 and
+heat relative RMS is 0.1027. This is a smaller further gain; the strict species
+budget is still not met. Both seeds are kept. This is a sensitivity check, not
+a best-seed selection or full statistical ranking. See the
+[data gate and first 200k result](https://github.com/xiao312/DFODE-kit/issues/3#issuecomment-6069276016).
 No learned model has been installed in the CFD solver. The original solver,
 environments, cases, and model files remain unchanged.
 
