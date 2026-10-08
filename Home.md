@@ -24,6 +24,12 @@ score sets pass independent checks. The new 200k conventional model has uniform
 heat error / reference RMS 652.8; its fixed hybrid has 4.42, versus 1 for zero
 change. Improved validation therefore did not establish useful CFD transfer.
 
+A separate 32-state pressure-only diagnosis gives a useful next lead. Changing
+only pressure to the frozen training mean changes reference heat by 1.18%, but
+some model responses are much larger. The fixed hybrid improves on this subset,
+yet still fails the species budget. The report keeps this post-score diagnosis
+separate from the unchanged frozen test. It is not a deployed fix.
+
 Before model scoring, strict reference positivity rejected 789 tiny-negative
 endpoints. An explicit amendment checked every rejected cell independently and
 recovered them without changing raw signed labels, cells, or the frozen plan.
