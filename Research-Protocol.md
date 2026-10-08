@@ -43,6 +43,13 @@ each training set. This compares the full protocol at each size, not a
 fixed-normalization ablation. Keep both fixed-seed conventional repeats; do not
 select the best seed. Partial datasets do not enter completed model comparisons.
 
+Before any 200k fit or reserved-test score was available, commit `f98f8ad`
+extended the fixed second-seed check to 200k candidates. It adds one conventional
+target fit with seed 20261010. All other training settings remain unchanged.
+Require the completed dataset, prefix check, and reference audit first. Retain
+both seeds even if their conclusions differ. Do not start this fit after 06:30
+China time on 9 October. This is not a seed search.
+
 Before test scoring, fix the main display to the largest completed primary run,
 zero change, and historical source-formula controls. Retain all frozen model
 scores in source data. The region tables show conventional, direct-power,
