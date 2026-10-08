@@ -22,6 +22,12 @@ this is a sensitivity check, not a best-seed selection or full statistical ranki
 No learned model has been installed in the CFD solver. The original solver,
 environments, cases, and model files remain unchanged.
 
+Two copied CVODE-only cases also completed the same 100-step restart with
+different chemistry tolerances. Maximum final differences were 9.85e-6 K in
+temperature and 1.97e-8 in species mass fraction. All 73 original file hashes
+match. This is a short tolerance-sensitivity control, not neural CFD validation.
+The report now includes checked NH3, CH4, NO, and OH diagnostics.
+
 The [three-seed optimizer-polishing test](https://xiao312.github.io/DFODE-kit/checkpoint-03-polish/report.html)
 remains a supporting numerical diagnosis, not the main CFD benchmark.
 The [first learning report](https://xiao312.github.io/DFODE-kit/checkpoint-03/report.html)
