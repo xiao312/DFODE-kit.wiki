@@ -2,7 +2,23 @@ DFODE-kit research investigates whether error-budget-aware coordinates, residual
 
 ## Start reviewing
 
-The latest implementation is the [20-fit refinement comparison](https://github.com/xiao312/DFODE-kit/issues/3).
+The latest checkpoint is the [acceptance-directed search](https://github.com/xiao312/DFODE-kit/issues/3#issuecomment-6075138411).
+Twenty model trials and two non-learned kinetics controls are verified. The best
+correction reaches 36.04–36.26% component acceptance across two seeds, only a small
+gain. No complete state passes. The better neural methods still have a median of
+37 failing species per state. This is not the requested high-acceptance result.
+
+The [interactive review](https://xiao312.github.io/DFODE-kit/flame-conditioning/)
+shows tolerance/cost plots, gains and losses, training versus development scores,
+and why lower tail errors do not necessarily produce more accepted predictions.
+The data and pass rule are unchanged. All 21 new Python tests pass; the full suite
+has 346 passes and the same seven known failures. No original assets changed.
+PR #4 remains a draft. Next: acceptance-directed fitting, with dataset growth as
+a separate factor. See [Research protocol](Research-Protocol).
+
+### Previous refinement stage
+
+The previous implementation is the [20-fit refinement comparison](https://github.com/xiao312/DFODE-kit/issues/3).
 The [interactive report](https://xiao312.github.io/DFODE-kit/flame-conditioning/)
 now separates more training, tolerance-derived coordinates, physical loss and
 residual correction. Longer conventional training reaches about 36% component

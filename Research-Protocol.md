@@ -2,6 +2,33 @@ The study separates magnitude range, precision of individual increments, and acc
 
 ## Quantities and targets
 
+### Acceptance-directed search — 9 October 2026
+
+Keep the same 10k training selections, 1,023 development states and primary
+`1e-15 + 0.1*abs(reference)` increment budget. Score all 58 non-AR species.
+Run seven first-stage method variants and three later input/species-model
+candidates with both original seeds. Use fixed final checkpoints and retain
+every result. Two deterministic kinetics controls are separate non-learned tests.
+
+The first stage tests continued coordinate fitting, physical/tail objectives,
+base-relative asinh corrections with optional protection, and local RBF models.
+The second stage uses inverse-temperature/log-partial-pressure inputs with
+independent species heads: Adam/log loss, L-BFGS/species-RMS loss, and local RBF.
+These candidates change multiple factors; do not attribute gains to inputs alone.
+Actual CPU and inference costs matter more than nominal optimizer-step counts.
+
+All 20 trials and both kinetics controls are verified. Corrections give only a
+small acceptance gain; no complete state passes. Local models fit training rows
+but generalize poorly. The new neural inputs reduce large errors without beating
+the acceptance baseline. These are development findings, not saturation claims.
+The full-state gate remains open. Only 16 evaluation states have independently
+checked reference uncertainty; full-population rates remain nominal.
+
+Next: test a training-only acceptance curriculum or species-wise optimization.
+Keep a 50k data-size increase separate, and freeze the recipe before a fresh
+independent-case test. Do not add more identical residual stages or deploy CFD.
+Read the [full explanation](https://github.com/xiao312/DFODE-kit/issues/3#issuecomment-6075138411).
+
 ### Refinement implementation — 9 October 2026
 
 Keep the primary criterion and the existing pressure-varied 10k dataset unchanged.
