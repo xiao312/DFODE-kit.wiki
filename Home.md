@@ -8,11 +8,18 @@ Read in this order:
 2. [Methods, formulas and flowcharts](https://github.com/xiao312/DFODE-kit/blob/research/precision-conditioned-increments/docs/research-method-catalogue.md).
 3. [Accuracy definitions and the next-run comparison](https://github.com/xiao312/DFODE-kit/blob/research/precision-conditioned-increments/docs/agents/representation-accuracy-success-sources.md#required-dual-scaling-protocol-for-later-runs).
 
-The next comparison must test both state-based and increment-based error scaling.
-First score the same predictions under both rules. Then compare matched training
-objectives and evaluate each model with both rules. This is a plan, not a new
-result. Custom magnitude-dependent absolute/relative parameters are a separate
-factor; standard CVODE parameters do not automatically vary with magnitude.
+The paired GBCT comparison is complete: 12 GPU fits, with both state-based and
+increment-based scoring. The [report](https://xiao312.github.io/DFODE-kit/flame-conditioning/)
+shows the new results first. Under the primary increment rule, coordinate-trained
+GBCT reaches 22.28–22.56% species acceptance, versus 33.49–33.69% for transformed-state.
+GBCT ranks higher under the separately declared tighter state budget. No complete
+state passes the primary increment rule. Keep both targets; the error contract matters.
+
+GPU training is now the project default. The project-local environment records
+versions, disables TF32 and uses FP64 reconstruction. All 12 models passed exact
+replay and independent score checks. Original environments remain unchanged.
+Custom magnitude-dependent absolute/relative parameters are still a separate
+untested factor; standard CVODE parameters do not automatically vary with magnitude.
 
 Start with the [method catalogue and flowcharts](https://github.com/xiao312/DFODE-kit/blob/research/precision-conditioned-increments/docs/research-method-catalogue.md)
 for canonical names and artifact-ID mappings. The [report](https://xiao312.github.io/DFODE-kit/flame-conditioning/)
@@ -20,7 +27,9 @@ now has a train/development/test comparison at the top. Current independent-test
 scores are not evaluated. The tolerance guide explains why passing a tiny
 increment does not establish relative precision. No scores or pass rules changed.
 
-The latest checkpoint is the [acceptance-directed search](https://github.com/xiao312/DFODE-kit/issues/3#issuecomment-6075138411).
+### Previous CPU adaptation stage
+
+The previous checkpoint is the [acceptance-directed search](https://github.com/xiao312/DFODE-kit/issues/3#issuecomment-6075138411).
 Twenty model trials and two non-learned kinetics controls are verified. The best
 correction reaches 36.04–36.26% component acceptance across two seeds, only a small
 gain. No complete state passes. The better neural methods still have a median of

@@ -8,7 +8,7 @@ recipe also includes inputs, approximator, loss and optimization. Historical IDs
 remain unchanged. The current evaluation snapshots are development data, not
 an untouched independent-case test.
 
-### Required next-run decision: compare both error scales
+### Required comparison: both error scales
 
 The [canonical accuracy protocol](https://github.com/xiao312/DFODE-kit/blob/research/precision-conditioned-increments/docs/agents/representation-accuracy-success-sources.md#required-dual-scaling-protocol-for-later-runs)
 owns the definitions and run checklist. It records the distinction between fixed
@@ -25,7 +25,16 @@ parameters as separate factors.
 A custom policy may make both `a_i(m)` and `r_i(m)` depend on magnitude. That
 policy is not standard CVODE behavior and its numerical curve is not yet fixed.
 The historical acceptance rule and saved scores remain unchanged. Keep reference
-qualification separate and do not claim results for this planned comparison.
+qualification separate. The first paired comparison is now implemented and
+verified in the [GBCT/GPU campaign](https://github.com/xiao312/DFODE-kit/tree/research/precision-conditioned-increments/benchmarks/offline_accuracy/paired).
+It contains two targets, three objectives and two seeds. Every prediction is
+scored under both named rules; the custom magnitude-dependent curve is not tested.
+
+Use a project-local, version-recorded GPU environment for neural training.
+CPU use requires a stated need, such as chemistry reference generation or small
+checks. Record TF32/autocast settings, reconstruction precision and synchronized
+GPU wall times. Keep earlier CPU results separate. Shared environments and solver
+projects remain read-only. The current experiment uses one RTX 4090 sequentially.
 
 ### Acceptance-directed search — 9 October 2026
 
