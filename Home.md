@@ -2,6 +2,18 @@ DFODE-kit research investigates whether error-budget-aware coordinates, residual
 
 ## Start reviewing
 
+Read in this order:
+
+1. [Overall status and result plots](https://xiao312.github.io/DFODE-kit/flame-conditioning/).
+2. [Methods, formulas and flowcharts](https://github.com/xiao312/DFODE-kit/blob/research/precision-conditioned-increments/docs/research-method-catalogue.md).
+3. [Accuracy definitions and the next-run comparison](https://github.com/xiao312/DFODE-kit/blob/research/precision-conditioned-increments/docs/agents/representation-accuracy-success-sources.md#required-dual-scaling-protocol-for-later-runs).
+
+The next comparison must test both state-based and increment-based error scaling.
+First score the same predictions under both rules. Then compare matched training
+objectives and evaluate each model with both rules. This is a plan, not a new
+result. Custom magnitude-dependent absolute/relative parameters are a separate
+factor; standard CVODE parameters do not automatically vary with magnitude.
+
 Start with the [method catalogue and flowcharts](https://github.com/xiao312/DFODE-kit/blob/research/precision-conditioned-increments/docs/research-method-catalogue.md)
 for canonical names and artifact-ID mappings. The [report](https://xiao312.github.io/DFODE-kit/flame-conditioning/)
 now has a train/development/test comparison at the top. Current independent-test

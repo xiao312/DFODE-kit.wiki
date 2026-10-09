@@ -8,12 +8,24 @@ recipe also includes inputs, approximator, loss and optimization. Historical IDs
 remain unchanged. The current evaluation snapshots are development data, not
 an untouched independent-case test.
 
-The existing acceptance rule remains the historical benchmark, not a proven
-optimal accuracy requirement. Use the report's tolerance grid and magnitude bins
-to inspect sensitivity. Species-specific floors and magnitude-dependent relative
-allowances are proposed for review, not applied to the saved results. Set any new
-rule from chemistry requirements before testing; do not enlarge a budget to hide
-reference uncertainty or increase a model's reported pass rate.
+### Required next-run decision: compare both error scales
+
+The [canonical accuracy protocol](https://github.com/xiao312/DFODE-kit/blob/research/precision-conditioned-increments/docs/agents/representation-accuracy-success-sources.md#required-dual-scaling-protocol-for-later-runs)
+owns the definitions and run checklist. It records the distinction between fixed
+`atol`/`rtol` parameters and the magnitude-dependent total allowance. It also
+distinguishes the integrated state from the learned increment.
+
+Later runs must score the same predictions with increment-reference and
+state-endpoint budgets, then compare matched training objectives under both
+scales. Every resulting model must be evaluated with both rules. The endpoint
+convention uses the reference endpoint, never the model prediction. Keep data
+growth, target-coordinate changes and custom magnitude-dependent tolerance
+parameters as separate factors.
+
+A custom policy may make both `a_i(m)` and `r_i(m)` depend on magnitude. That
+policy is not standard CVODE behavior and its numerical curve is not yet fixed.
+The historical acceptance rule and saved scores remain unchanged. Keep reference
+qualification separate and do not claim results for this planned comparison.
 
 ### Acceptance-directed search — 9 October 2026
 
