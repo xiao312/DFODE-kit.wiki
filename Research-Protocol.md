@@ -2,6 +2,36 @@ The study separates magnitude range, precision of individual increments, and acc
 
 ## Quantities and targets
 
+### Refinement implementation — 9 October 2026
+
+Keep the primary criterion and the existing pressure-varied 10k dataset unchanged.
+For both seeds, compare four original targets at 4,000 updates, budget signed-log
+and asinh at 2,000 updates, each new target with a robust physical-error penalty,
+one frozen-base residual correction, and an eight-layer single-model control.
+Use fixed final checkpoints. Record actual CPU and full-batch inference cost;
+residual cost includes the original base model. Capacity controls are approximate,
+not exact measured-CPU matches.
+
+For absolute floor `a=1e-15` and relative tolerance `r=0.1`, the new coordinates are
+`sign(d)*log1p(r*abs(d)/a)/r` and `asinh(r*d/a)/r`. Both use a common fixed output
+scale of 100 with zero offset. They do not use species-wise output standardization.
+The added loss is `0.01 * mean(log1p(abs(error)/(a+r*abs(reference))))`, added to
+coordinate L1. The first residual uses physical errors divided by their training
+RMS, with floor `1e-30`, then reconstructs the sum in FP64. It is not a full MSNN
+reproduction or an error guarantee.
+
+All 20 fits completed and replayed. Extended verification rebuilds scales using
+training rows only and audits perfect-residual FP64 reconstruction separately.
+The longer conventional model reaches about 36% component acceptance. The new
+budget targets remain near 5–6%; the first residual reaches about 23.6% and loses
+accurate small increments. No complete state passes. Do not confuse implementation
+completion or successful evidence checks with passing the scientific accuracy gate.
+
+The next correction test should protect already-accurate small increments. Do not
+add more identical residual stages based on these results. Dataset size and method
+changes remain separate factors; CFD remains later. The repeated evaluation
+snapshots are development data, not an untouched test.
+
 ### Current offline stage — 9 October 2026
 
 Use `abs(prediction-reference) <= 1e-15 + 0.1*abs(reference)` as the primary

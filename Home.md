@@ -2,6 +2,20 @@ DFODE-kit research investigates whether error-budget-aware coordinates, residual
 
 ## Start reviewing
 
+The latest implementation is the [20-fit refinement comparison](https://github.com/xiao312/DFODE-kit/issues/3).
+The [interactive report](https://xiao312.github.io/DFODE-kit/flame-conditioning/)
+now separates more training, tolerance-derived coordinates, physical loss and
+residual correction. Longer conventional training reaches about 36% component
+acceptance. The first advanced recipes do not beat it, and no complete state
+passes. The correction damages accuracy for small increments; the report shows
+the base and corrected model side by side. All 20 models have replay and independent
+metric checks. This does not establish solver-level accuracy. PR #4 stays in draft.
+
+Next: improve correction scaling/loss before stacking more stages. A later 50k
+data-size increase must remain a separate factor. See [Research protocol](Research-Protocol).
+
+### Previous offline data-size stage
+
 The latest stage is [offline representation accuracy](https://github.com/xiao312/DFODE-kit/issues/3#issuecomment-6073530073).
 Open the [updated report](https://xiao312.github.io/DFODE-kit/flame-conditioning/)
 for acceptance-versus-tolerance and training/inference-cost plots. All 16 fits
