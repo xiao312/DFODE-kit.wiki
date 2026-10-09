@@ -2,6 +2,37 @@ The study separates magnitude range, precision of individual increments, and acc
 
 ## Quantities and targets
 
+### Current offline stage — 9 October 2026
+
+Use `abs(prediction-reference) <= 1e-15 + 0.1*abs(reference)` as the primary
+increment criterion. At `1e-12`, the allowed absolute error is `1.01e-13`.
+The 1% relative level remains a stretch target. Keep the full grid of absolute
+floors `1e-12 / 1e-15 / 1e-18` and relative tolerances `1 / 0.1 / 0.01 / 0.001`.
+A complete state passes every non-argon species; the nominal research target
+is 99% of evaluated states. This is not a CVODE error guarantee. Qualify audited
+components only when reference uncertainty is at most 10% of the budget, and
+include that uncertainty in the pass check. Unknown references are not passes.
+
+Use explicit pressure support 0.95–1.05 atm and its physical input scale. Compare
+transformed-state, signed-power, state-budget-linear, and scaled-asinh targets
+with the same network, batch draws, initial weights and update budget. The linear
+coordinate retains `1e-12 + 1e-6*abs(initial Y)` as its scale; do not confuse this
+input-dependent coordinate with the new increment-based evaluation criterion.
+The asinh scale remains the training-only 90th percentile of increment magnitude.
+
+The first comparison has two nested sizes (2k/10k), two seeds, FP32, four 800-unit
+GELU layers, L1 transformed loss and 2,000 updates. Use the final checkpoint, not
+the best evaluation score. Report both seeds, zero-change, SSPI, magnitude bins,
+component/state acceptance and measured training/inference costs. SSPI alone is
+insufficient: zero change scores 100% when its small-increment denominator is nonempty.
+
+The pressure-varied [first result](https://github.com/xiao312/DFODE-kit/issues/3#issuecomment-6073530073)
+improves with data size, but no whole state passes. Increase data size as a
+controlled factor; test update count separately. CFD transfer is not an early gate.
+The current snapshots still belong to one flame realization, not independent cases.
+
+### Earlier synthetic and reactor definitions
+
 Let `d = y(t+h) - y(t)` and `w = atol + rtol * abs(y(t))`. In the synthetic audit, `w` is a diagnostic weight, not a guarantee on integration error.
 
 Compare transformed-state increments, direct signed-power increments, budget-linear `d/w`, and budget-asinh `asinh(d/w)` targets. Retain signed values and exact zeros. Audit input dtype, target dtype, inverse-transform rounding and state reconstruction separately. Never infer label precision from the storage dtype alone.

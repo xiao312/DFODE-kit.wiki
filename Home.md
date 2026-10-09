@@ -2,6 +2,16 @@ DFODE-kit research investigates whether error-budget-aware coordinates, residual
 
 ## Start reviewing
 
+The latest stage is [offline representation accuracy](https://github.com/xiao312/DFODE-kit/issues/3#issuecomment-6073530073).
+Open the [updated report](https://xiao312.github.io/DFODE-kit/flame-conditioning/)
+for acceptance-versus-tolerance and training/inference-cost plots. All 16 fits
+are verified. The 2k-to-10k increase helps all four targets, but no complete state
+passes the primary increment tolerance. Both seeds and all prior results remain
+visible. CFD transfer comes later. See [Research protocol](Research-Protocol)
+for the current success criterion.
+
+### Earlier stages
+
 Open the [research report site](https://xiao312.github.io/DFODE-kit/) for the latest figures and HTML report. The first checkpoint is a synthetic representation audit, not a chemistry or model-training result. Across 1,169 pairs, 362 known increments disappear when added to the initial state in FP64.
 
 The latest work is the [flame-based CFD chemistry checkpoint](https://xiao312.github.io/DFODE-kit/flame-conditioning/).
