@@ -2,6 +2,12 @@ DFODE-kit research investigates whether error-budget-aware coordinates, residual
 
 ## Start reviewing
 
+Start with the [method catalogue and flowcharts](https://github.com/xiao312/DFODE-kit/blob/research/precision-conditioned-increments/docs/research-method-catalogue.md)
+for canonical names and artifact-ID mappings. The [report](https://xiao312.github.io/DFODE-kit/flame-conditioning/)
+now has a train/development/test comparison at the top. Current independent-test
+scores are not evaluated. The tolerance guide explains why passing a tiny
+increment does not establish relative precision. No scores or pass rules changed.
+
 The latest checkpoint is the [acceptance-directed search](https://github.com/xiao312/DFODE-kit/issues/3#issuecomment-6075138411).
 Twenty model trials and two non-learned kinetics controls are verified. The best
 correction reaches 36.04–36.26% component acceptance across two seeds, only a small

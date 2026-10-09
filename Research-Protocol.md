@@ -2,6 +2,19 @@ The study separates magnitude range, precision of individual increments, and acc
 
 ## Quantities and targets
 
+Use the [canonical method catalogue](https://github.com/xiao312/DFODE-kit/blob/research/precision-conditioned-increments/docs/research-method-catalogue.md)
+for definitions and flowcharts. A representation is an output coordinate; a
+recipe also includes inputs, approximator, loss and optimization. Historical IDs
+remain unchanged. The current evaluation snapshots are development data, not
+an untouched independent-case test.
+
+The existing acceptance rule remains the historical benchmark, not a proven
+optimal accuracy requirement. Use the report's tolerance grid and magnitude bins
+to inspect sensitivity. Species-specific floors and magnitude-dependent relative
+allowances are proposed for review, not applied to the saved results. Set any new
+rule from chemistry requirements before testing; do not enlarge a budget to hide
+reference uncertainty or increase a model's reported pass rate.
+
 ### Acceptance-directed search — 9 October 2026
 
 Keep the same 10k training selections, 1,023 development states and primary
